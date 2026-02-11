@@ -69,10 +69,12 @@
     </div>
     </div>
 
-    <center>
+
         <h3> Shop by Category </h3>
         <p> Browse through our extensive collection of electronics and find exactly what you need </p>
     </center>
+
+    
 
 
     </body>
