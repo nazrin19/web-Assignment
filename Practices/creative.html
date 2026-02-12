@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Hiranya akkeh  🎂</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+        z-index: 1;
+    }
+
+    h1 {
+        color: #ff4081;
+        font-size: 40px;
+        animation: pop 1.5s infinite alternate;
+    }
+
+    p {
+        font-size: 18px;
+        color: #333;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4081;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 40px;
+        height: 60px;
+        background: red;
+        border-radius: 50%;
+        animation: float 8s infinite;
+        opacity: 0.7;
+    }
+
+    .balloon:nth-child(1) { left: 10%; background: #ff5252; animation-delay: 0s; }
+    .balloon:nth-child(2) { left: 30%; background: #ffeb3b; animation-delay: 2s; }
+    .balloon:nth-child(3) { left: 50%; background: #4caf50; animation-delay: 4s; }
+    .balloon:nth-child(4) { left: 70%; background: #2196f3; animation-delay: 6s; }
+    .balloon:nth-child(5) { left: 90%; background: #9c27b0; animation-delay: 1s; }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-120vh); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pop {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<div class="card">
+    <h1>🎂 Happy Birthday Hiranya akkeh 🎉</h1>
+    <p>Happy birthday to my dear sister who feels
+      like a friend! <br> You have brought so much joy,
+      love, and laughter into my life, and I am
+      grateful for your presence every day. ✨</p>
+    <p>Keep smiling and stay awesome 💖</p>
+    <button onclick="window.location.href='gallery.html'">
+        Let’s Celebrate 🎊🎁
+    </button>
+
+    
+</div>
+
+</body>
+</html>

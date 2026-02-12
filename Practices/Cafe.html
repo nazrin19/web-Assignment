@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <title>
+            Cafe bun
+        </title>
+    </head>
+
+    <body>
+        <h1> Cafe Bun Purchase </h1>
+        we have 100 buns for sale, each priced at 50 rupees.<br>
+        Enter the number of buns you want to buy:
+        <input type="number" name="quantity" id="quantity"> <br>
+        
+        <input style="margin-top:10px;" type="button" onclick="Calculate()" value="Calculate price"> <br>
+        <h1>Total Price For Buns Bought: <span id="total"></span></h1>
+       <h1>Price Of Remaining Buns: <span id="remaining"></span></h1>
+
+        <script>
+            function calculate(){
+                let price = document.getElementById ("price").value;
+                let quantity = document.getElementById ("quantity").vale;
+
+                if (quantity <= 100){
+                    let total = price * quantity;
+                        document.getElementById("total").innerHTML = quantity;
+                }
+
+                let total = price * quantity;
+                document.getElementById("quantity").innerHTML = total;
+            }
+        </script>
+    </body>
+</html>
