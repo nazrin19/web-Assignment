@@ -6,11 +6,7 @@ $dbname="lumini_estore";
 
 $conn= new mysqli($servername,$username,$password,$dbname);
 
-if($conn->connect_error){
-    echo "connection failed";
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
 }
-else{
-    echo "connection successful";
-}
-$conn->close();
 ?>
