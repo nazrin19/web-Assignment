@@ -1,0 +1,456 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    background: #7da9ec;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ── TOP NAV BAR ── */
+.topbar {
+    background: #1a3a6b;
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.topbar .store-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.topbar .store-name span {
+    color: #7da9ec;
+}
+
+.topbar .back-link {
+    color: #b8d4ff;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 7px 18px;
+    border: 1px solid rgba(184, 212, 255, 0.4);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+.topbar .back-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+    max-width: 960px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+    font-size: 13px;
+    color: #1a3a6b;
+    font-weight: 500;
+}
+
+.breadcrumb a {
+    color: #1a3a6b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    margin: 0 6px;
+    opacity: 0.6;
+}
+
+/* ── MAIN PRODUCT CONTAINER ── */
+.product-container {
+    max-width: 700px;
+    margin: 28px auto 60px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+/* ── PRODUCT IMAGE PANEL ── */
+.product-image-panel {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(26, 58, 107, 0.18);
+    text-align: center;
+    position: sticky;
+    top: 20px;
+}
+
+.product-image-panel img,
+body > img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    background: #f0f4fb;
+}
+
+/* Badge under image */
+.product-image-panel .img-badge {
+    display: inline-block;
+    background: #e8f0ff;
+    color: #1a3a6b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+}
+
+/* ── PRODUCT DETAILS PANEL ── */
+.product-details-panel {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px 30px;
+    box-shadow: 0 8px 32px rgba(26, 58, 107, 0.18);
+}
+
+/* ── H1 — Product Title ── */
+h1 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0d1f3c;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+/* ── PRICE ── */
+body > p:first-of-type,
+.product-details-panel > p:first-of-type {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 18px;
+}
+
+body > p > b,
+.product-details-panel p > b {
+    color: #0d1f3c;
+}
+
+/* Price value — make it stand out */
+.price-value {
+    display: inline-block;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a3a6b;
+    margin: 4px 0 20px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+    border: none;
+    border-top: 2px solid #e0eaf8;
+    margin: 20px 0;
+}
+
+/* ── H3 SECTION HEADINGS (Description, Features, Warranty) ── */
+h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a3a6b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 22px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #c8daf5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h3::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: #1a3a6b;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+/* ── DESCRIPTION PARAGRAPH ── */
+p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14.5px;
+    color: #333;
+    line-height: 1.75;
+    margin-bottom: 8px;
+}
+
+/* ── FEATURES LIST ── */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+li {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    color: #1a3a6b;
+    font-weight: 600;
+    background: #eef4ff;
+    border: 1px solid #c8daf5;
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+li::before {
+    content: '✓';
+    color: #1a3a6b;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* ── WARRANTY ── */
+.warranty-box {
+    background: #eef4ff;
+    border: 1px solid #c8daf5;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #1a3a6b;
+    font-weight: 600;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── BUTTONS ── */
+button,
+input[type="button"],
+input[type="submit"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 32px;
+    margin: 6px 6px 6px 0;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+/* Buy button — primary solid blue */
+button:first-of-type {
+    background: #1a3a6b;
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(26, 58, 107, 0.35);
+}
+
+button:first-of-type:hover {
+    background: #0d2a55;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 58, 107, 0.45);
+}
+
+/* Add to Cart button — ghost outline */
+button:last-of-type {
+    background: transparent;
+    color: #1a3a6b;
+    border: 2px solid #1a3a6b;
+    box-shadow: none;
+}
+
+button:last-of-type:hover {
+    background: #1a3a6b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26, 58, 107, 0.35);
+}
+
+/* ── BUTTON ROW WRAPPER ── */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button-row button {
+    flex: 1;
+    min-width: 140px;
+    margin: 0;
+    text-align: center;
+    padding: 14px 24px;
+}
+
+/* ── SIMPLE FALLBACK for bare HTML (no wrappers) ── */
+
+/* When no classes exist, style bare body elements */
+body > h1:first-of-type {
+    background: #ffffff;
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 32px 30px 10px;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 4px 0 rgba(26, 58, 107, 0.1);
+    font-size: 28px;
+    font-weight: 700;
+    color: #0d1f3c;
+}
+
+body > img {
+    display: block;
+    max-width: 380px;
+    width: calc(100% - 60px);
+    margin: 0 auto;
+    padding: 0 30px 20px;
+    background: #ffffff;
+    max-width: 960px;
+    width: 100%;
+    padding: 20px 30px;
+    box-shadow: 0 2px 0 rgba(26, 58, 107, 0.06);
+}
+
+/* Card wrap for bare-HTML pages */
+body > * {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body > h1 {
+    background: #ffffff;
+    padding: 36px 36px 16px;
+    border-radius: 16px 16px 0 0;
+    margin-top: 32px;
+    box-shadow: 0 -2px 0 rgba(26,58,107,0.06);
+    font-size: 30px;
+    color: #0d1f3c;
+}
+
+body > img {
+    background: #ffffff;
+    padding: 10px 36px 24px;
+    display: block;
+    width: 30%;
+    max-width: 960px;
+}
+
+body > p,
+body > h3,
+body > ul,
+body > button {
+    background: #ffffff;
+    padding: 6px 36px;
+    display: block;
+}
+
+body > h3 {
+    padding-top: 20px;
+    padding-bottom: 8px;
+}
+
+body > ul {
+    padding-bottom: 10px;
+}
+
+body > button {
+    display: inline-block;
+    background: #1a3a6b;
+    color: #ffffff;
+    padding: 13px 32px;
+    margin: 8px 6px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(26,58,107,0.3);
+}
+
+body > button + button {
+    background: transparent;
+    color: #1a3a6b;
+    border: 2px solid #1a3a6b;
+    box-shadow: none;
+}
+
+body > button:hover {
+    transform: translateY(-2px);
+    background: #0d2a55;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(26,58,107,0.4);
+}
+
+/* Last element in body gets rounded bottom */
+body > *:last-child {
+    border-radius: 0 0 16px 16px;
+    padding-bottom: 36px;
+    margin-bottom: 60px;
+    box-shadow: 0 8px 32px rgba(26,58,107,0.18);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image-panel {
+        position: static;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 12px 20px;
+    }
+
+    .topbar .store-name {
+        font-size: 18px;
+    }
+}
