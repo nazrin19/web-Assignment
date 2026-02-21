@@ -2,27 +2,37 @@
 session_start();
 require "database.php";
 
-$user_id = $_SESSION["user_id"];
-$product_id = $_GET["product_id"];
-$quantity = 1;
+if (!isset($_SESSION["user_id"])) {
+    die("Error: You must be logged in to checkout.");
+}
 
-$sql = "SELECT * FROM cart WHERE user_id=?";
+$user_id = $_SESSION["user_id"];
+
+$sql = "SELECT product_id, quantity FROM cart WHERE user_id=?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $user_id);
 $stmt->execute();
 $result = $stmt->get_result();
 
+
+$update = $conn->prepare("UPDATE products SET stock = stock - ? WHERE product_id=?");
+
 while($row = $result->fetch_assoc()) {
+    $p_id = $row['product_id'];
+    $qty = $row['quantity'];
 
-    $product_id = $row['product_id'];
-    $quantity = $row['quantity'];
 
-    $update = $conn->prepare("UPDATE products SET stock = stock - ? WHERE id=?");
-    $update->bind_param("ii", $quantity, $product_id);
+    $update->bind_param("ii", $qty, $p_id);
     $update->execute();
 }
 
-$conn->query("DELETE FROM cart WHERE user_id = $user_id");
+$delete = $conn->prepare("DELETE FROM cart WHERE user_id = ?");
+$delete->bind_param("i", $user_id);
+$delete->execute();
 
-echo "Checkout Successful!";
+echo "Checkout Successful! Your stock has been updated.";
+
+$update->close();
+$delete->close();
+$conn->close();
 ?>
