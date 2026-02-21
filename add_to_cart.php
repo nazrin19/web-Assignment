@@ -6,7 +6,7 @@ if (!isset($_SESSION["user_id"])) {
     die("User not logged in.");
 }
 
-if (!isset($_GET["id"])) {
+if (!isset($_GET["product_id"])) {
     die("Product ID missing.");
 }
 
