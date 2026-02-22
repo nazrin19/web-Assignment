@@ -2,112 +2,7 @@
 <html>
 <head>
     <title>Electronic Technology - Login</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        body {
-            height: 100vh;
-            background: linear-gradient(rgba(33, 32, 33, 0.7), rgba(78, 76, 76, 0.7)),
-                        url("images/videoframe_5491.png");
-            background-size: cover;
-            background-position: center;
-        }
-
-        nav {
-            width: 100%;
-            padding: 20px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-
-        nav ul li {
-            cursor: pointer;
-        }
-
-        nav button {
-            padding: 8px 18px;
-            background: transparent;
-            border: 1px solid white;
-            color: white;
-            cursor: pointer;
-        }
-
-        .login-box {
-            width: 350px;
-            padding: 40px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border-radius: 15px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-            color: white;
-            text-align: center;
-        }
-
-        .login-box h2 {
-            margin-bottom: 25px;
-        }
-
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin: 15px 0;
-            border: none;
-            border-bottom: 1px solid white;
-            background: transparent;
-            color: white;
-            outline: none;
-        }
-
-        .options {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            background: #00b894;
-            border: none;
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-            font-size: 15px;
-        }
-
-        .login-box button:hover {
-            background: #019875;
-        }
-
-        .register {
-            margin-top: 15px;
-            font-size: 13px;
-        }
-
-        .register span {
-            color: #00b894;
-            cursor: pointer;
-        }
-
-    </style>
+    <link rel="stylesheet" href="login.css"/>
 </head>
 
 <body>
@@ -134,6 +29,7 @@
             Don't have an account? <span>Register</span>
         </div>
     </div>
+    <script src="login.js"></script>
 
 </body>
 </html>

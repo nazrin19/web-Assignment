@@ -4,10 +4,10 @@
 /* ─── CSS Variables ─── */
 :root {
   --primary:      #05073d;        /* deep space black (was purple)     */
-  --accent:       #FF00C8;        /* neon magenta (primary CTA)        */
-  --accent-hover: #e600b3;        /* darker magenta on hover           */
+  --accent:       #e9e0e7;        /* neon magenta (primary CTA)        */
+  --accent-hover: #d3c1cf;        /* darker magenta on hover           */
   --accent2:      #00F5FF;        /* electric cyan (secondary accent)  */
-  --bg:           #05062b;        /* main background                   */
+  --bg:           #dcdce9;        /* main background                   */
   --card-bg:      #090e38c4;        /* card background                   */
   --text:         #f9f9fc;        /* body text                         */
   --text-muted:   #8A8FAA;        /* muted / secondary text            */
@@ -22,7 +22,7 @@
   --nav-h:        72px;
 
   /* neon glow helpers */
-  --glow-pink:    0 0 15px #FF00C8, 0 0 35px rgba(255,0,200,0.40);
+  --glow-pink:    0 0 15px #b99bb3, 0 0 35px rgba(255,0,200,0.40);
   --glow-cyan:    0 0 15px #00F5FF, 0 0 35px rgba(0,245,255,0.40);
   --glow-purple:  0 0 25px rgba(139, 12, 250, 0.651);
 }
