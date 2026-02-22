@@ -1,0 +1,277 @@
+/* =============================================
+   LUMINI STORE — Checkout Success Page CSS
+   Dark Green Theme matching LuminiStore.css
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-primary:    #0a0a0a;
+  --bg-secondary:  #111111;
+  --bg-card:       #141414;
+  --border:        rgba(255,255,255,0.07);
+  --border-hover:  rgba(74,222,128,0.35);
+  --green:         #4ade80;
+  --green-dim:     rgba(74,222,128,0.10);
+  --green-glow:    rgba(74,222,128,0.25);
+  --text-primary:  #f0f0f0;
+  --text-secondary:#888888;
+  --text-muted:    #555555;
+  --font-display:  'Syne', sans-serif;
+  --font-mono:     'Space Mono', monospace;
+  --radius-sm:     8px;
+  --radius-md:     14px;
+  --radius-lg:     22px;
+  --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  padding: 2rem 1rem;
+
+  margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-image: url("images/loginbg.jpeg"); /* your image path */
+    background-size: cover;       /* fills the screen */
+    background-position: center;  /* centers image */
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+}
+
+/* Background grid */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,222,128,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,222,128,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow orbs */
+.glow-orb-1 {
+  position: fixed;
+  top: 20%; left: 10%;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,222,128,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-orb-2 {
+  position: fixed;
+  bottom: 15%; right: 10%;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,222,128,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Success Card ── */
+.success-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  animation: fadeInUp 0.7s ease both;
+  overflow: hidden;
+}
+
+/* Green top accent line */
+.success-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+}
+
+/* Scan line shimmer */
+.success-card::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(74,222,128,0.03), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Icon ── */
+.icon-wrap {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a3d24, #0d2318);
+  border: 2px solid rgba(74,222,128,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.75rem;
+  font-size: 2.2rem;
+  color: var(--green);
+  text-shadow: 0 0 16px var(--green-glow);
+  animation: pulse-ring 2.5s ease-in-out infinite, float 4s ease-in-out infinite;
+}
+
+/* ── Title ── */
+.success-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  background: linear-gradient(135deg, #ffffff 0%, #a0f0c0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Message ── */
+.success-msg {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  max-width: 100%;
+}
+
+/* ── Order badge ── */
+.order-badge {
+  display: inline-block;
+  background: var(--green-dim);
+  border: 1px solid rgba(74,222,128,0.25);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.75rem;
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+/* ── Divider ── */
+.neon-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(74,222,128,0.3), transparent);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Info rows ── */
+.info-rows { text-align: left; margin-bottom: 0.5rem; }
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.info-row:last-of-type { border-bottom: none; }
+
+.info-label { color: var(--text-muted); font-weight: 500; }
+.info-value { color: var(--text-primary); font-weight: 600; }
+
+.info-value.green {
+  color: var(--green);
+  font-family: var(--font-mono);
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+/* ── CTA Button ── */
+.cta-btn {
+  display: block;
+  margin-top: 2rem;
+  width: 100%;
+  background: var(--green);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.9rem 1.5rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 0 24px var(--green-glow);
+}
+
+.cta-btn:hover {
+  background: #6ee7a0;
+  box-shadow: 0 0 44px var(--green-glow);
+  transform: translateY(-2px);
+}
+
+/* ── Secondary link ── */
+.secondary-link {
+  display: block;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.secondary-link:hover {
+  color: var(--green);
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 4px; }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4), 0 0 12px var(--green-glow); }
+  50%       { box-shadow: 0 0 0 10px rgba(74,222,128,0), 0 0 24px var(--green-glow); }
+}
+
+@keyframes scanline {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .success-card { padding: 2rem 1.5rem; }
+  .success-title { font-size: 1.5rem; }
+  .icon-wrap { width: 72px; height: 72px; font-size: 1.8rem; }
+}
