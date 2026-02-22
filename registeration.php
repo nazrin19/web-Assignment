@@ -45,7 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["user_id"] = $conn->insert_id;  
         $_SESSION["name"] = $name;
 
-        header("Location: products.php"); 
+        header("Location: index.php"); 
         exit();
     } else {
         echo "Error: " . $stmt->error;
