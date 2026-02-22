@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════
+   LUMINI STORE — Login Page CSS
+   Cyberpunk / Neon theme
+═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: radial-gradient(circle at 20% 30%, #15163A, #0B0F2A 40%, #070816 80%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #f9f9fc;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Neon Corner Accents ── */
+body::before,
+body::after {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+body::before {
+    bottom: 0; left: 0;
+    width: 200px; height: 200px;
+    border-left:   2px solid #FF00C8;
+    border-bottom: 2px solid #FF00C8;
+    box-shadow: 0 0 15px #FF00C8, 0 0 35px rgba(255,0,200,0.40);
+}
+
+body::after {
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    border-top:   2px solid #00F5FF;
+    border-right: 2px solid #00F5FF;
+    box-shadow: 0 0 15px #00F5FF, 0 0 35px rgba(0,245,255,0.40);
+}
+
+/* ── Navbar ── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 8, 22, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    background: linear-gradient(45deg, #FF00C8, #8A00FF, #00F5FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+nav button {
+    background: linear-gradient(45deg, #FF00C8, #8A00FF);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px #FF00C8, 0 0 35px rgba(255,0,200,0.30);
+}
+
+nav button:hover {
+    box-shadow: 0 0 25px #FF00C8, 0 0 60px #FF00C8;
+    transform: translateY(-2px);
+}
+
+/* ── Page center wrapper ── */
+body > .login-box {
+    margin: auto;
+}
+
+/* ── Login Card ── */
+.login-box {
+    background: rgba(9, 14, 56, 0.85);
+    border: 1px solid rgba(0, 245, 255, 0.20);
+    border-radius: 20px;
+    padding: 52px 44px;
+    width: 100%;
+    max-width: 420px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 40px rgba(0, 245, 255, 0.10),
+        0 20px 60px rgba(0, 0, 0, 0.70);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease both;
+    z-index: 1;
+}
+
+/* Scanline shimmer */
+.login-box::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(0,245,255,0.04), transparent);
+    animation: scanline 3s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Top cyan accent line */
+.login-box::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00F5FF, transparent);
+    border-radius: 0 0 2px 2px;
+}
+
+/* ── Title ── */
+.login-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #FF00C8, #8A00FF, #00F5FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Inputs ── */
+.login-box input[type="email"],
+.login-box input[type="password"] {
+    width: 100%;
+    background: rgba(0, 245, 255, 0.05);
+    border: 1px solid rgba(0, 245, 255, 0.18);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #f9f9fc;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+    z-index: 1;
+}
+
+.login-box input[type="email"]::placeholder,
+.login-box input[type="password"]::placeholder {
+    color: rgba(206, 207, 227, 0.35);
+}
+
+.login-box input[type="email"]:focus,
+.login-box input[type="password"]:focus {
+    border-color: rgba(0, 245, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 245, 255, 0.18);
+    background: rgba(0, 245, 255, 0.07);
+}
+
+/* ── Options row ── */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(206, 207, 227, 0.55);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.options label:hover { color: rgba(206, 207, 227, 0.85); }
+
+.options input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(0, 245, 255, 0.30);
+    border-radius: 4px;
+    background: rgba(0, 245, 255, 0.05);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+}
+
+.options input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #FF00C8, #8A00FF);
+    border-color: #FF00C8;
+    box-shadow: 0 0 8px rgba(255, 0, 200, 0.5);
+}
+
+.options input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.options > span {
+    color: rgba(0, 245, 255, 0.70);
+    cursor: pointer;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+.options > span:hover {
+    color: #00F5FF;
+    text-shadow: 0 0 10px #00F5FF;
+}
+
+/* ── Login Button ── */
+.login-box > button {
+    display: block;
+    width: 100%;
+    background: linear-gradient(45deg, #FF00C8, #8A00FF);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px #FF00C8, 0 0 35px rgba(255,0,200,0.40);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.login-box > button:hover {
+    box-shadow: 0 0 25px #FF00C8, 0 0 60px #FF00C8, 0 0 80px #FF00C8;
+    transform: translateY(-3px);
+}
+
+/* ── Register link ── */
+.register {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(206, 207, 227, 0.45);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+.register span {
+    color: rgba(0, 245, 255, 0.80);
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.2s, text-shadow 0.2s;
+    margin-left: 4px;
+}
+
+.register span:hover {
+    color: #00F5FF;
+    text-shadow: 0 0 10px #00F5FF;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar              { width: 5px; }
+::-webkit-scrollbar-track        { background: #02031A; }
+::-webkit-scrollbar-thumb        { background: #8A00FF; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: #FF00C8; box-shadow: 0 0 6px #FF00C8; }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline {
+    0%   { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 36px 24px;
+        margin: 20px;
+        max-width: none;
+    }
+
+    .login-box h2 { font-size: 20px; }
+
+    nav { padding: 12px 20px; }
+    nav h2 { font-size: 16px; }
+}
