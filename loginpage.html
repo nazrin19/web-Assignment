@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electronic Technology - Login</title>
+    <link rel="stylesheet" href="loginpage.css"/>
+</head>
+<body>
+    <nav>
+        <h2>Lumini Store</h2>
+    </nav>
+
+    <div class="login-box">
+        <h2>Login</h2>
+
+        
+    <div id="errorMsg" class="error-msg" style="display:none;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);color:#f87171;border-radius:8px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.88rem;"></div>
+
+        <form action="loginpage.php" method="POST">
+            <input type="email" name="email" placeholder="Email" autocomplete="email">
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password">
+
+            <div class="options">
+                <label><input type="checkbox"> Remember me</label>
+                <span>Forgot Password?</span>
+            </div>
+
+            <button>Login</button>
+        </form>
+
+        <div class="register">
+            Don't have an account? <a href="register.php">Register</a>
+        </div>
+    </div>
+
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const err = params.get('error');
+const box = document.getElementById('errorMsg');
+if (err && box) {
+    const msgs = {
+        empty: '⚠️ Please fill in all fields.',
+        password: '⚠️ Incorrect password. Please try again.',
+        notfound: '⚠️ No account found with that email.'
+    };
+    box.textContent = msgs[err] || '⚠️ Login failed. Please try again.';
+    box.style.display = 'block';
+}
+</script>
+</body>
+</html>
